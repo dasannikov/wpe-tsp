@@ -122,6 +122,7 @@ typedef struct {
     int scroll_held;            /* d-pad pointer: L1 -1 / R1 +1 held, since scroll_since */
     guint32 scroll_since;
     gboolean gamepad_keys;      /* TV pages (WPE_TSP_CONTROLS=gamepad): no pointer, A/B are Enter/Escape */
+    gboolean menu_disabled;     /* WPE_TSP_MENU=0: SELECT and the Menu key open nothing */
     guint stick_keyval;         /* arrow key held via the left stick in that mode, 0 if none */
     guint arrow_keyval;         /* arrow key held via d-pad, 0 if none */
     guint32 arrow_since, arrow_last;
@@ -1897,6 +1898,8 @@ static void hold_arrow(guint keyval);
 
 static void open_menu(void)
 {
+    if (app.menu_disabled)
+        return;
     /* The menu takes the releases from here on: let go of a held arrow key */
     app.stick_keyval = 0;
     hold_arrow(0);
@@ -2808,6 +2811,7 @@ int main(int argc, char **argv)
     app.device = device_env && *device_env ? device_env : app.phys_w == 1024 ? "brick" : "smartpro";
     /* A page made for a TV remote, such as youtube.com/tv: arrow keys, Enter and Escape only */
     app.gamepad_keys = !g_strcmp0(g_getenv("WPE_TSP_CONTROLS"), "gamepad");
+    app.menu_disabled = !g_strcmp0(g_getenv("WPE_TSP_MENU"), "0");
     app.pointer_hidden = app.gamepad_keys;
     app.dpad_pointer = !strcmp(app.device, "brick") && !app.gamepad_keys;
     const char *scale_env = g_getenv("WPE_TSP_SCALE");

@@ -1,6 +1,8 @@
 #!/bin/sh
 # YouTube's TV app in WPE Browser, which is in the folder WPE next to this one. These win over the browser's own settings.conf.
 export WPE_TSP_CONTROLS=gamepad
+# No browser menu: YouTube has its own Exit, and a launcher may use the same button to close the app.
+export WPE_TSP_MENU=0
 export WPE_TSP_USER_AGENT=desktop
 export WPE_TSP_SCALE=1
 export WPE_TSP_AD_BLOCK=0
